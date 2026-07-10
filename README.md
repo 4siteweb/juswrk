@@ -1,32 +1,28 @@
-# TradeDesk
+# TradeDesk SCADA Edition
 
-A clean, mobile-friendly static tradesmen dashboard that can run directly on GitHub Pages.
+A mobile-friendly tradesmen dashboard with a modern SCADA/HMI visual approach.
 
-## Files
+## Included
 
-- `index.html` — app layout
-- `styles.css` — styling and responsive design
-- `script.js` — menu controls and new-job form
+- Industrial dark HMI styling
+- Process mimic panels
+- Pump station and electrical asset views
+- Live clock and status indicators
+- Trend chart
+- Alarm acknowledgement
+- Work order creation
+- Responsive mobile menu
+- Quick links for maps, calendar, site files and messages
 
-## Run locally
+## GitHub Pages
 
-Open `index.html` in your browser.
-
-## Publish with GitHub Pages
-
-1. Create a new GitHub repository.
-2. Upload the files from this folder.
-3. Open **Settings** → **Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the `main` branch and `/root`.
+1. Create or open your GitHub repository.
+2. Upload `index.html`, `styles.css`, `script.js`, and this README.
+3. Open **Settings → Pages**.
+4. Select **Deploy from a branch**.
+5. Choose `main` and `/root`.
 6. Save.
 
-GitHub will give you a public website address.
+## Note
 
-## Editing links
-
-The quick links are inside `index.html`. Replace the Google Maps, Calendar, Drive and WhatsApp URLs with your own preferred links.
-
-## Icons
-
-Icons are loaded from the Lucide icon library using a public CDN.
+This is a front-end demonstration. The data resets when the browser refreshes. A later version can save jobs to Firebase, Supabase, GitHub Issues or another database.

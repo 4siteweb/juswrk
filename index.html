@@ -3,255 +3,190 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>TradeDesk</title>
-  <link rel="preconnect" href="https://unpkg.com">
+  <meta name="theme-color" content="#07131d" />
+  <title>TradeDesk SCADA</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <div class="brand-mark"><i data-lucide="wrench"></i></div>
+        <div class="brand-mark"><i data-lucide="activity"></i></div>
         <div>
           <h1>TradeDesk</h1>
-          <p>Jobs made simple</p>
+          <p>Field Operations HMI</p>
+        </div>
+      </div>
+
+      <div class="system-state">
+        <span class="state-dot"></span>
+        <div>
+          <strong>System Online</strong>
+          <small>Last sync: just now</small>
         </div>
       </div>
 
       <nav class="menu" aria-label="Main menu">
-        <a href="#dashboard" class="menu-link active">
-          <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
-        </a>
-        <a href="#jobs" class="menu-link">
-          <i data-lucide="briefcase-business"></i><span>Jobs</span>
-        </a>
-        <a href="#quotes" class="menu-link">
-          <i data-lucide="file-text"></i><span>Quotes</span>
-        </a>
-        <a href="#customers" class="menu-link">
-          <i data-lucide="users"></i><span>Customers</span>
-        </a>
-        <a href="#calendar" class="menu-link">
-          <i data-lucide="calendar-days"></i><span>Calendar</span>
-        </a>
-        <a href="#settings" class="menu-link">
-          <i data-lucide="settings"></i><span>Settings</span>
-        </a>
+        <a href="#overview" class="menu-link active"><i data-lucide="monitor-cog"></i><span>Overview</span></a>
+        <a href="#assets" class="menu-link"><i data-lucide="workflow"></i><span>Assets</span></a>
+        <a href="#jobs" class="menu-link"><i data-lucide="briefcase-business"></i><span>Work Orders</span></a>
+        <a href="#trends" class="menu-link"><i data-lucide="chart-no-axes-combined"></i><span>Trends</span></a>
+        <a href="#alarms" class="menu-link"><i data-lucide="triangle-alert"></i><span>Alarms</span></a>
+        <a href="#documents" class="menu-link"><i data-lucide="files"></i><span>Documents</span></a>
       </nav>
 
       <div class="sidebar-footer">
-        <a href="mailto:hello@example.com">
-          <i data-lucide="mail"></i><span>Contact support</span>
-        </a>
+        <div class="operator">
+          <div class="avatar">MH</div>
+          <div><strong>Marc Harris</strong><small>Operator / Engineer</small></div>
+        </div>
       </div>
     </aside>
 
     <div class="main-area">
       <header class="topbar">
-        <button class="icon-button mobile-only" id="menuButton" aria-label="Open menu">
-          <i data-lucide="menu"></i>
-        </button>
-
+        <button class="icon-button mobile-only" id="menuButton" aria-label="Open menu"><i data-lucide="menu"></i></button>
         <div>
-          <p class="eyebrow">Welcome back</p>
-          <h2>Today’s overview</h2>
+          <p class="eyebrow">Operational dashboard</p>
+          <h2>Field Control Centre</h2>
         </div>
-
         <div class="topbar-actions">
-          <button class="icon-button" aria-label="Notifications">
-            <i data-lucide="bell"></i>
+          <div class="clock" id="clock">--:--:--</div>
+          <button class="alarm-button" id="alarmButton" aria-label="Show alarms">
+            <i data-lucide="bell-ring"></i><span id="alarmCount">2</span>
           </button>
-          <div class="avatar">MH</div>
         </div>
       </header>
 
-      <main class="content" id="dashboard">
-        <section class="hero-card">
-          <div>
-            <span class="pill">Monday</span>
-            <h3>Keep your jobs moving.</h3>
-            <p>Track visits, quotes and customers from one straightforward dashboard.</p>
-          </div>
-          <button class="primary-button" id="newJobButton">
-            <i data-lucide="plus"></i>
-            New job
-          </button>
+      <main class="content" id="overview">
+        <section class="status-strip">
+          <div><span class="signal green"></span><strong>Comms</strong><small>Healthy</small></div>
+          <div><span class="signal green"></span><strong>Scheduler</strong><small>Running</small></div>
+          <div><span class="signal amber"></span><strong>Quotes</strong><small>4 pending</small></div>
+          <div><span class="signal red"></span><strong>Alarms</strong><small>2 active</small></div>
         </section>
 
-        <section class="stats-grid">
-          <article class="stat-card">
-            <div class="stat-icon"><i data-lucide="hammer"></i></div>
-            <div>
-              <p>Active jobs</p>
-              <strong>6</strong>
+        <section class="process-grid" id="assets">
+          <article class="process-card">
+            <div class="process-head">
+              <div><p class="tag">PS-104</p><h3>Pump Station Survey</h3></div>
+              <span class="badge running">RUNNING</span>
+            </div>
+            <div class="mimic">
+              <div class="tank"><div class="tank-fill" style="height:68%"></div><span>68%</span></div>
+              <div class="pipe"></div>
+              <div class="pump active"><i data-lucide="rotate-cw"></i></div>
+              <div class="pipe outlet"></div>
+            </div>
+            <div class="reading-grid">
+              <div><span>Flow</span><strong>42.6 L/s</strong></div>
+              <div><span>Level</span><strong>3.4 m</strong></div>
+              <div><span>Power</span><strong>18.2 kW</strong></div>
+              <div><span>Status</span><strong>Normal</strong></div>
             </div>
           </article>
 
-          <article class="stat-card">
-            <div class="stat-icon"><i data-lucide="clock-3"></i></div>
-            <div>
-              <p>Visits today</p>
-              <strong>3</strong>
+          <article class="process-card">
+            <div class="process-head">
+              <div><p class="tag">EL-207</p><h3>Electrical Upgrade</h3></div>
+              <span class="badge standby">STANDBY</span>
             </div>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon"><i data-lucide="badge-pound-sterling"></i></div>
-            <div>
-              <p>Quotes pending</p>
-              <strong>4</strong>
+            <div class="single-line">
+              <div class="source">400V</div>
+              <span class="line live"></span>
+              <div class="breaker closed">CB1</div>
+              <span class="line live"></span>
+              <div class="load"><i data-lucide="factory"></i></div>
             </div>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon"><i data-lucide="circle-check-big"></i></div>
-            <div>
-              <p>Completed</p>
-              <strong>12</strong>
+            <div class="reading-grid">
+              <div><span>Voltage</span><strong>401 V</strong></div>
+              <div><span>Current</span><strong>31.8 A</strong></div>
+              <div><span>Load</span><strong>62%</strong></div>
+              <div><span>Insulation</span><strong>Pass</strong></div>
             </div>
           </article>
         </section>
 
         <section class="dashboard-grid">
-          <article class="panel">
+          <article class="panel" id="trends">
             <div class="panel-header">
-              <div>
-                <p class="eyebrow">Schedule</p>
-                <h3>Today’s jobs</h3>
-              </div>
-              <a href="#calendar">View calendar</a>
+              <div><p class="eyebrow">Live trend</p><h3>Work Orders Completed</h3></div>
+              <span class="trend-value">+18%</span>
             </div>
-
-            <div class="job-list">
-              <div class="job-item">
-                <div class="job-time">08:30</div>
-                <div class="job-details">
-                  <strong>Pump station inspection</strong>
-                  <span>Warrington • Survey</span>
-                </div>
-                <span class="status status-progress">In progress</span>
-              </div>
-
-              <div class="job-item">
-                <div class="job-time">11:00</div>
-                <div class="job-details">
-                  <strong>Consumer unit upgrade</strong>
-                  <span>Chester • Electrical</span>
-                </div>
-                <span class="status status-booked">Booked</span>
-              </div>
-
-              <div class="job-item">
-                <div class="job-time">14:30</div>
-                <div class="job-details">
-                  <strong>Site lighting repair</strong>
-                  <span>Wirral • Maintenance</span>
-                </div>
-                <span class="status status-booked">Booked</span>
-              </div>
+            <div class="chart-wrap">
+              <svg class="trend-chart" viewBox="0 0 700 230" preserveAspectRatio="none" aria-label="Work order trend chart">
+                <defs>
+                  <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#16d6b1" stop-opacity=".36"/>
+                    <stop offset="100%" stop-color="#16d6b1" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="grid-lines">
+                  <line x1="0" y1="40" x2="700" y2="40"/><line x1="0" y1="95" x2="700" y2="95"/>
+                  <line x1="0" y1="150" x2="700" y2="150"/><line x1="0" y1="205" x2="700" y2="205"/>
+                </g>
+                <path class="area" d="M0,188 L80,170 L160,180 L240,130 L320,144 L400,104 L480,118 L560,70 L640,88 L700,48 L700,230 L0,230 Z"/>
+                <polyline class="trend-line" points="0,188 80,170 160,180 240,130 320,144 400,104 480,118 560,70 640,88 700,48"/>
+              </svg>
+              <div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
             </div>
           </article>
 
-          <article class="panel">
+          <article class="panel" id="alarms">
             <div class="panel-header">
-              <div>
-                <p class="eyebrow">Shortcuts</p>
-                <h3>Quick links</h3>
-              </div>
+              <div><p class="eyebrow">Attention required</p><h3>Active Alarms</h3></div>
+              <button class="text-button" id="ackAll">Acknowledge all</button>
             </div>
-
-            <div class="quick-links">
-              <a href="https://www.google.com/maps" target="_blank" rel="noreferrer">
-                <i data-lucide="map-pinned"></i>
-                <span>Maps</span>
-              </a>
-              <a href="https://calendar.google.com" target="_blank" rel="noreferrer">
-                <i data-lucide="calendar-check"></i>
-                <span>Calendar</span>
-              </a>
-              <a href="https://drive.google.com" target="_blank" rel="noreferrer">
-                <i data-lucide="folder-open"></i>
-                <span>Documents</span>
-              </a>
-              <a href="https://web.whatsapp.com" target="_blank" rel="noreferrer">
-                <i data-lucide="message-circle-more"></i>
-                <span>WhatsApp</span>
-              </a>
+            <div class="alarm-list" id="alarmList">
+              <div class="alarm-row critical">
+                <span class="alarm-level">HH</span>
+                <div><strong>Quote overdue</strong><small>WO-204 • 2 days overdue</small></div>
+                <button class="ack-button">ACK</button>
+              </div>
+              <div class="alarm-row warning">
+                <span class="alarm-level">H</span>
+                <div><strong>RAMS review pending</strong><small>WO-198 • Due today</small></div>
+                <button class="ack-button">ACK</button>
+              </div>
             </div>
           </article>
         </section>
 
         <section class="panel" id="jobs">
           <div class="panel-header">
-            <div>
-              <p class="eyebrow">Workload</p>
-              <h3>Recent jobs</h3>
-            </div>
+            <div><p class="eyebrow">Dispatch</p><h3>Current Work Orders</h3></div>
+            <button class="primary-button" id="newJobButton"><i data-lucide="plus"></i> New work order</button>
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Job</th>
-                  <th>Customer</th>
-                  <th>Location</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
+              <thead><tr><th>ID</th><th>Job</th><th>Location</th><th>Priority</th><th>Status</th></tr></thead>
               <tbody id="jobsTableBody">
-                <tr>
-                  <td>Pump refurbishment survey</td>
-                  <td>North West Utilities</td>
-                  <td>Warrington</td>
-                  <td><span class="status status-progress">In progress</span></td>
-                </tr>
-                <tr>
-                  <td>Temporary site electrics</td>
-                  <td>BuildRight Ltd</td>
-                  <td>Chester</td>
-                  <td><span class="status status-booked">Booked</span></td>
-                </tr>
-                <tr>
-                  <td>Emergency lighting test</td>
-                  <td>Harbour Offices</td>
-                  <td>Wirral</td>
-                  <td><span class="status status-complete">Complete</span></td>
-                </tr>
+                <tr><td>WO-214</td><td>Pump station inspection</td><td>Warrington</td><td><span class="priority p2">P2</span></td><td><span class="badge running">ACTIVE</span></td></tr>
+                <tr><td>WO-213</td><td>Consumer unit upgrade</td><td>Chester</td><td><span class="priority p3">P3</span></td><td><span class="badge standby">PLANNED</span></td></tr>
+                <tr><td>WO-212</td><td>Site lighting repair</td><td>Wirral</td><td><span class="priority p1">P1</span></td><td><span class="badge alarm">ALARM</span></td></tr>
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section class="shortcut-grid" id="documents">
+          <a href="https://www.google.com/maps" target="_blank" rel="noreferrer"><i data-lucide="map-pinned"></i><span>Maps</span></a>
+          <a href="https://calendar.google.com" target="_blank" rel="noreferrer"><i data-lucide="calendar-check"></i><span>Calendar</span></a>
+          <a href="https://drive.google.com" target="_blank" rel="noreferrer"><i data-lucide="folder-open"></i><span>Site Files</span></a>
+          <a href="https://web.whatsapp.com" target="_blank" rel="noreferrer"><i data-lucide="message-square-text"></i><span>Messages</span></a>
         </section>
       </main>
     </div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newJobTitle">
-      <div class="modal-header">
-        <h3 id="newJobTitle">Add a new job</h3>
-        <button class="icon-button" id="closeModalButton" aria-label="Close">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header"><div><p class="eyebrow">Create</p><h3>New Work Order</h3></div><button class="icon-button" id="closeModalButton"><i data-lucide="x"></i></button></div>
       <form id="jobForm">
-        <label>
-          Job title
-          <input type="text" id="jobTitle" placeholder="e.g. Site inspection" required />
-        </label>
-
-        <label>
-          Customer
-          <input type="text" id="customerName" placeholder="Customer or company" required />
-        </label>
-
-        <label>
-          Location
-          <input type="text" id="jobLocation" placeholder="Town or postcode" required />
-        </label>
-
-        <button type="submit" class="primary-button full-width">Save job</button>
+        <label>Job title<input id="jobTitle" required placeholder="e.g. Site inspection"></label>
+        <label>Location<input id="jobLocation" required placeholder="Town or postcode"></label>
+        <label>Priority<select id="jobPriority"><option>P3</option><option>P2</option><option>P1</option></select></label>
+        <button class="primary-button full-width" type="submit">Create work order</button>
       </form>
     </div>
   </div>
