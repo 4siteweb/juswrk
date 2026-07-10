@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>TradeDesk</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><i data-lucide="wrench"></i></div>
+        <div>
+          <h1>TradeDesk</h1>
+          <p>Jobs made simple</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Main menu">
+        <a href="#dashboard" class="menu-link active">
+          <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+        </a>
+        <a href="#jobs" class="menu-link">
+          <i data-lucide="briefcase-business"></i><span>Jobs</span>
+        </a>
+        <a href="#quotes" class="menu-link">
+          <i data-lucide="file-text"></i><span>Quotes</span>
+        </a>
+        <a href="#customers" class="menu-link">
+          <i data-lucide="users"></i><span>Customers</span>
+        </a>
+        <a href="#calendar" class="menu-link">
+          <i data-lucide="calendar-days"></i><span>Calendar</span>
+        </a>
+        <a href="#settings" class="menu-link">
+          <i data-lucide="settings"></i><span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="mailto:hello@example.com">
+          <i data-lucide="mail"></i><span>Contact support</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="menuButton" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div>
+          <p class="eyebrow">Welcome back</p>
+          <h2>Today’s overview</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+          <div class="avatar">MH</div>
+        </div>
+      </header>
+
+      <main class="content" id="dashboard">
+        <section class="hero-card">
+          <div>
+            <span class="pill">Monday</span>
+            <h3>Keep your jobs moving.</h3>
+            <p>Track visits, quotes and customers from one straightforward dashboard.</p>
+          </div>
+          <button class="primary-button" id="newJobButton">
+            <i data-lucide="plus"></i>
+            New job
+          </button>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon"><i data-lucide="hammer"></i></div>
+            <div>
+              <p>Active jobs</p>
+              <strong>6</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon"><i data-lucide="clock-3"></i></div>
+            <div>
+              <p>Visits today</p>
+              <strong>3</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon"><i data-lucide="badge-pound-sterling"></i></div>
+            <div>
+              <p>Quotes pending</p>
+              <strong>4</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon"><i data-lucide="circle-check-big"></i></div>
+            <div>
+              <p>Completed</p>
+              <strong>12</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Schedule</p>
+                <h3>Today’s jobs</h3>
+              </div>
+              <a href="#calendar">View calendar</a>
+            </div>
+
+            <div class="job-list">
+              <div class="job-item">
+                <div class="job-time">08:30</div>
+                <div class="job-details">
+                  <strong>Pump station inspection</strong>
+                  <span>Warrington • Survey</span>
+                </div>
+                <span class="status status-progress">In progress</span>
+              </div>
+
+              <div class="job-item">
+                <div class="job-time">11:00</div>
+                <div class="job-details">
+                  <strong>Consumer unit upgrade</strong>
+                  <span>Chester • Electrical</span>
+                </div>
+                <span class="status status-booked">Booked</span>
+              </div>
+
+              <div class="job-item">
+                <div class="job-time">14:30</div>
+                <div class="job-details">
+                  <strong>Site lighting repair</strong>
+                  <span>Wirral • Maintenance</span>
+                </div>
+                <span class="status status-booked">Booked</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Shortcuts</p>
+                <h3>Quick links</h3>
+              </div>
+            </div>
+
+            <div class="quick-links">
+              <a href="https://www.google.com/maps" target="_blank" rel="noreferrer">
+                <i data-lucide="map-pinned"></i>
+                <span>Maps</span>
+              </a>
+              <a href="https://calendar.google.com" target="_blank" rel="noreferrer">
+                <i data-lucide="calendar-check"></i>
+                <span>Calendar</span>
+              </a>
+              <a href="https://drive.google.com" target="_blank" rel="noreferrer">
+                <i data-lucide="folder-open"></i>
+                <span>Documents</span>
+              </a>
+              <a href="https://web.whatsapp.com" target="_blank" rel="noreferrer">
+                <i data-lucide="message-circle-more"></i>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="jobs">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Workload</p>
+              <h3>Recent jobs</h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Job</th>
+                  <th>Customer</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="jobsTableBody">
+                <tr>
+                  <td>Pump refurbishment survey</td>
+                  <td>North West Utilities</td>
+                  <td>Warrington</td>
+                  <td><span class="status status-progress">In progress</span></td>
+                </tr>
+                <tr>
+                  <td>Temporary site electrics</td>
+                  <td>BuildRight Ltd</td>
+                  <td>Chester</td>
+                  <td><span class="status status-booked">Booked</span></td>
+                </tr>
+                <tr>
+                  <td>Emergency lighting test</td>
+                  <td>Harbour Offices</td>
+                  <td>Wirral</td>
+                  <td><span class="status status-complete">Complete</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newJobTitle">
+      <div class="modal-header">
+        <h3 id="newJobTitle">Add a new job</h3>
+        <button class="icon-button" id="closeModalButton" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="jobForm">
+        <label>
+          Job title
+          <input type="text" id="jobTitle" placeholder="e.g. Site inspection" required />
+        </label>
+
+        <label>
+          Customer
+          <input type="text" id="customerName" placeholder="Customer or company" required />
+        </label>
+
+        <label>
+          Location
+          <input type="text" id="jobLocation" placeholder="Town or postcode" required />
+        </label>
+
+        <button type="submit" class="primary-button full-width">Save job</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js"></script>
+</body>
+</html>
